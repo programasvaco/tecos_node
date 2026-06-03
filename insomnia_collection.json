@@ -1,0 +1,540 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-06-02T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app",
+  "resources": [
+    {
+      "_id": "env_pos_api",
+      "_type": "environment",
+      "name": "POS API - Local",
+      "data": {
+        "base_url": "http://localhost:3000/api/v1"
+      },
+      "parentId": "wrk_pos_api",
+      "metaSortKey": 0
+    },
+    {
+      "_id": "wrk_pos_api",
+      "_type": "workspace",
+      "name": "POS API",
+      "scope": "collection",
+      "parentId": null,
+      "metaSortKey": 0
+    },
+
+    {
+      "_id": "fld_clientes",
+      "_type": "request_group",
+      "name": "Clientes",
+      "parentId": "wrk_pos_api",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_clientes_list",
+      "_type": "request",
+      "name": "Listar Clientes",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clientes",
+      "parameters": [
+        { "name": "q", "value": "", "disabled": true },
+        { "name": "stat", "value": "1", "disabled": true }
+      ],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_clientes",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_clientes_get",
+      "_type": "request",
+      "name": "Obtener Cliente",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clientes/1",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_clientes",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_clientes_create",
+      "_type": "request",
+      "name": "Crear Cliente",
+      "method": "POST",
+      "url": "{{ _.base_url }}/clientes",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"Nombre\": \"Juan Pérez\",\n  \"Apodo\": \"Juanito\",\n  \"Ciudad\": \"Monterrey\",\n  \"Domicilio\": \"Av. Principal 123\",\n  \"RFC\": \"PERJ800101ABC\",\n  \"Saldo\": 0,\n  \"Stat\": 1\n}"
+      },
+      "parentId": "fld_clientes",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_clientes_update",
+      "_type": "request",
+      "name": "Actualizar Cliente",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/clientes/1",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"Nombre\": \"Juan Pérez Actualizado\",\n  \"Ciudad\": \"Guadalajara\"\n}"
+      },
+      "parentId": "fld_clientes",
+      "metaSortKey": 4
+    },
+    {
+      "_id": "req_clientes_delete",
+      "_type": "request",
+      "name": "Eliminar Cliente (Soft)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/clientes/1",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_clientes",
+      "metaSortKey": 5
+    },
+    {
+      "_id": "req_clientes_sync",
+      "_type": "request",
+      "name": "Sync Clientes (Progress)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/clientes/sync",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "[\n  {\n    \"IdCliente\": 1,\n    \"Nombre\": \"Cliente Ejemplo\",\n    \"Apodo\": \"Ejemplo\",\n    \"Ciudad\": \"CDMX\",\n    \"Domicilio\": \"Calle 1\",\n    \"RFC\": \"EJMP010101XYZ\",\n    \"Saldo\": 0,\n    \"Stat\": 1\n  }\n]"
+      },
+      "parentId": "fld_clientes",
+      "metaSortKey": 6
+    },
+
+    {
+      "_id": "fld_articulos",
+      "_type": "request_group",
+      "name": "Artículos",
+      "parentId": "wrk_pos_api",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_articulos_list",
+      "_type": "request",
+      "name": "Listar Artículos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/articulos",
+      "parameters": [
+        { "name": "q", "value": "", "disabled": true },
+        { "name": "stat", "value": "1", "disabled": true }
+      ],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_articulos",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_articulos_catalogo",
+      "_type": "request",
+      "name": "Catálogo Completo (POS)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/articulos/catalogo",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_articulos",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_articulos_get",
+      "_type": "request",
+      "name": "Obtener Artículo",
+      "method": "GET",
+      "url": "{{ _.base_url }}/articulos/1",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_articulos",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_articulos_create",
+      "_type": "request",
+      "name": "Crear Artículo",
+      "method": "POST",
+      "url": "{{ _.base_url }}/articulos",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"Nombre\": \"Manzana Roja\",\n  \"Unidad\": \"KG\",\n  \"NomTic\": \"MANZANA\",\n  \"Imagen\": \"\",\n  \"orden\": 1,\n  \"Stat\": 1\n}"
+      },
+      "parentId": "fld_articulos",
+      "metaSortKey": 4
+    },
+    {
+      "_id": "req_articulos_update",
+      "_type": "request",
+      "name": "Actualizar Artículo",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/articulos/1",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"Nombre\": \"Manzana Roja Premium\",\n  \"orden\": 2\n}"
+      },
+      "parentId": "fld_articulos",
+      "metaSortKey": 5
+    },
+    {
+      "_id": "req_articulos_sync",
+      "_type": "request",
+      "name": "Sync Artículos (Progress)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/articulos/sync",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "[\n  {\n    \"IdArticulo\": 1,\n    \"Nombre\": \"Manzana\",\n    \"Unidad\": \"KG\",\n    \"NomTic\": \"MANZANA\",\n    \"Imagen\": \"\",\n    \"orden\": 1,\n    \"Stat\": 1\n  }\n]"
+      },
+      "parentId": "fld_articulos",
+      "metaSortKey": 6
+    },
+
+    {
+      "_id": "fld_inventario",
+      "_type": "request_group",
+      "name": "Inventario (Lotes)",
+      "parentId": "wrk_pos_api",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_inventario_list",
+      "_type": "request",
+      "name": "Listar Lotes de Artículo",
+      "method": "GET",
+      "url": "{{ _.base_url }}/articulos/1/inventario",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_inventario",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_inventario_create",
+      "_type": "request",
+      "name": "Crear Lote",
+      "method": "POST",
+      "url": "{{ _.base_url }}/articulos/1/inventario",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"IdArticulo\": 1,\n  \"Variedad\": \"Extra\",\n  \"PrecioLista\": 25.00,\n  \"PrecioMin\": 20.00,\n  \"Costo\": 15.00,\n  \"Existencia\": 100,\n  \"ExstBtCj\": 0,\n  \"Stat\": 1\n}"
+      },
+      "parentId": "fld_inventario",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_inventario_update",
+      "_type": "request",
+      "name": "Actualizar Lote",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/articulos/1/inventario/1",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"PrecioLista\": 27.50,\n  \"Existencia\": 150\n}"
+      },
+      "parentId": "fld_inventario",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_inventario_sync",
+      "_type": "request",
+      "name": "Sync Inventario (Progress)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/inventario/sync",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "[\n  {\n    \"IdLote\": 1,\n    \"IdArticulo\": 1,\n    \"Variedad\": \"Extra\",\n    \"PrecioLista\": 25.00,\n    \"PrecioMin\": 20.00,\n    \"Costo\": 15.00,\n    \"Existencia\": 100,\n    \"ExstBtCj\": 0,\n    \"Stat\": 1\n  }\n]"
+      },
+      "parentId": "fld_inventario",
+      "metaSortKey": 4
+    },
+
+    {
+      "_id": "fld_tickets",
+      "_type": "request_group",
+      "name": "Tickets",
+      "parentId": "wrk_pos_api",
+      "metaSortKey": 4
+    },
+    {
+      "_id": "req_tickets_list",
+      "_type": "request",
+      "name": "Listar Tickets",
+      "method": "GET",
+      "url": "{{ _.base_url }}/tickets",
+      "parameters": [
+        { "name": "stat", "value": "1", "disabled": true },
+        { "name": "fecha", "value": "2026-06-02", "disabled": true },
+        { "name": "idCliente", "value": "1", "disabled": true },
+        { "name": "limit", "value": "20", "disabled": true },
+        { "name": "offset", "value": "0", "disabled": true }
+      ],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_tickets",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_tickets_pendientes",
+      "_type": "request",
+      "name": "Tickets Pendientes",
+      "method": "GET",
+      "url": "{{ _.base_url }}/tickets/pendientes",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_tickets",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_tickets_get",
+      "_type": "request",
+      "name": "Obtener Ticket",
+      "method": "GET",
+      "url": "{{ _.base_url }}/tickets/1",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_tickets",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_tickets_create",
+      "_type": "request",
+      "name": "Crear Ticket",
+      "method": "POST",
+      "url": "{{ _.base_url }}/tickets",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"IdCliente\": 1,\n  \"IdEmple\": 1,\n  \"IdCajon\": 1,\n  \"IdEmpresa\": 1,\n  \"items\": [\n    {\n      \"IdArticulo\": 1,\n      \"IdLote\": 1,\n      \"Cantidad\": 2,\n      \"Precio\": 25.00,\n      \"BTCJ\": 0,\n      \"Tara\": 0\n    }\n  ]\n}"
+      },
+      "parentId": "fld_tickets",
+      "metaSortKey": 4
+    },
+    {
+      "_id": "req_tickets_add_item",
+      "_type": "request",
+      "name": "Agregar Item a Ticket",
+      "method": "POST",
+      "url": "{{ _.base_url }}/tickets/1/items",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"IdArticulo\": 2,\n  \"IdLote\": 2,\n  \"Cantidad\": 1,\n  \"Precio\": 30.00,\n  \"BTCJ\": 0,\n  \"Tara\": 0\n}"
+      },
+      "parentId": "fld_tickets",
+      "metaSortKey": 5
+    },
+    {
+      "_id": "req_tickets_update_item",
+      "_type": "request",
+      "name": "Modificar Item de Ticket",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/tickets/1/items/1",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"Cantidad\": 3,\n  \"Precio\": 24.00\n}"
+      },
+      "parentId": "fld_tickets",
+      "metaSortKey": 6
+    },
+    {
+      "_id": "req_tickets_delete_item",
+      "_type": "request",
+      "name": "Eliminar Item de Ticket",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/tickets/1/items/1",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_tickets",
+      "metaSortKey": 7
+    },
+    {
+      "_id": "req_tickets_completar",
+      "_type": "request",
+      "name": "Completar / Cobrar Ticket",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/tickets/1/completar",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"Efectivo\": 100.00,\n  \"Pago\": 100.00,\n  \"Credito\": 0\n}"
+      },
+      "parentId": "fld_tickets",
+      "metaSortKey": 8
+    },
+    {
+      "_id": "req_tickets_cancelar",
+      "_type": "request",
+      "name": "Cancelar Ticket",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/tickets/1/cancelar",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"motivo\": \"Error en el pedido\"\n}"
+      },
+      "parentId": "fld_tickets",
+      "metaSortKey": 9
+    },
+    {
+      "_id": "req_tickets_entregar",
+      "_type": "request",
+      "name": "Marcar Ticket como Entregado",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/tickets/1/entregar",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_tickets",
+      "metaSortKey": 10
+    },
+
+    {
+      "_id": "fld_empleados",
+      "_type": "request_group",
+      "name": "Empleados",
+      "parentId": "wrk_pos_api",
+      "metaSortKey": 5
+    },
+    {
+      "_id": "req_empleados_list",
+      "_type": "request",
+      "name": "Listar Empleados",
+      "method": "GET",
+      "url": "{{ _.base_url }}/empleados",
+      "parameters": [
+        { "name": "stat", "value": "1", "disabled": true }
+      ],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_empleados",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_empleados_get",
+      "_type": "request",
+      "name": "Obtener Empleado",
+      "method": "GET",
+      "url": "{{ _.base_url }}/empleados/1",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_empleados",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_empleados_create",
+      "_type": "request",
+      "name": "Crear Empleado",
+      "method": "POST",
+      "url": "{{ _.base_url }}/empleados",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"Nombre\": \"Ana García\",\n  \"Stat\": 1\n}"
+      },
+      "parentId": "fld_empleados",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_empleados_sync",
+      "_type": "request",
+      "name": "Sync Empleados (Progress)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/empleados/sync",
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "[\n  {\n    \"IdEmple\": 1,\n    \"Nombre\": \"Ana García\",\n    \"Stat\": 1\n  }\n]"
+      },
+      "parentId": "fld_empleados",
+      "metaSortKey": 4
+    },
+
+    {
+      "_id": "fld_health",
+      "_type": "request_group",
+      "name": "Health",
+      "parentId": "wrk_pos_api",
+      "metaSortKey": 6
+    },
+    {
+      "_id": "req_health",
+      "_type": "request",
+      "name": "Health Check",
+      "method": "GET",
+      "url": "http://localhost:3000/health",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "parentId": "fld_health",
+      "metaSortKey": 1
+    }
+  ]
+}
